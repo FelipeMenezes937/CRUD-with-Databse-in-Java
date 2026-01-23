@@ -61,7 +61,7 @@ public class CadastroRepository {
             String selecionaDados = "SELECT id, nome, idade FROM  public.tab_cadastro;";
             PreparedStatement pst = conexao.prepareStatement(selecionaDados);
             ResultSet resultado = pst.executeQuery();
-            System.out.println(resultado);
+
 
                     while (resultado.next()) {
                         Integer id = resultado.getInt("id");
@@ -98,7 +98,6 @@ public class CadastroRepository {
             if (resultado.next()) {
             String nome =   resultado.getString("nome");
             int idade = resultado.getInt("idade");
-
             System.out.println("id buscado:  " + id + " | nome: " + nome + " | idade: " + idade);
             }
         }catch(Exception e){
