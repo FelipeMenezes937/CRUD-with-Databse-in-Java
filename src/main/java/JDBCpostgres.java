@@ -1,5 +1,6 @@
 import java.sql.Connection;
 import java.sql.DriverManager;
+import java.sql.PreparedStatement;
 import java.util.Properties;
 
 public class JDBCpostgres {
@@ -11,7 +12,17 @@ public class JDBCpostgres {
             props.setProperty("password", "123");
             //props.setProperty("ssl", "true");
             Connection conn = DriverManager.getConnection(url, props);
-            System.out.println("Conectado com sucesso");
+
+            String nome = "teste";
+            Integer idade = 199;
+            String adionaDados = "INSERT INTO public.tab_cadastro (nome, idade) VALUES(?, ?);";
+            PreparedStatement pst = conn.prepareStatement(adionaDados);
+            pst.setString(1, nome);
+            pst.setInt(2, idade);
+
+            pst.execute();
+            System.out.println("usuário: " + nome + " | idade: " + idade + " | cadastro realizado!");
+
         }catch (Exception e){
             e.printStackTrace();
         }
