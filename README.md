@@ -47,8 +47,8 @@ CREATE TABLE public.tab_cadastro (
 
 1. Clone o repositório:
    ```bash
-   git clone https://github.com/seu-usuario/seu-repositorio.git
-``
+   git clone https://github.com/FelipeMenezes937/CRUD-with-Database-in-Java.git
+
 
 2. Configure a classe FabricaConexao com os dados de acesso ao banco: 
 URL
