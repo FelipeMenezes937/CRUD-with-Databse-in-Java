@@ -1,31 +1,27 @@
-# Sistema de Cadastro de Clientes – Java, JDBC e PostgreSQL
+# Sistema de Cadastro de Clientes
 
-Este projeto é uma aplicação de console desenvolvida em Java, utilizando JDBC para comunicação com banco de dados PostgreSQL. O sistema tem como objetivo realizar o gerenciamento de cadastros de clientes, permitindo operações básicas de CRUD (Create, Read, Update e Delete).
+Java JDBC application with PostgreSQL database for client management.
 
-O projeto foi desenvolvido com foco em prática de persistência de dados e integração entre Java e banco de dados relacional.
+## About
 
----
+Console application developed in Java using JDBC for communication with PostgreSQL database. The system performs basic CRUD operations (Create, Read, Update, Delete) for client registration management.
 
-## Funcionalidades
+## Features
 
-- Cadastrar clientes (nome e idade)
-- Listar todos os clientes cadastrados
-- Editar dados de um cliente existente
-- Excluir cliente pelo ID
-- Interação via terminal
-- Persistência dos dados em banco PostgreSQL
+- Register clients (name and age)
+- List all registered clients
+- Edit existing client data
+- Delete client by ID
+- Terminal interaction
+- Data persistence in PostgreSQL database
 
----
-
-## Tecnologias Utilizadas
+## Technologies
 
 - Java
 - JDBC
 - PostgreSQL
 
----
-
-## Estrutura da Tabela no Banco de Dados
+## Database Schema
 
 ```sql
 CREATE TABLE public.tab_cadastro (
@@ -34,43 +30,49 @@ CREATE TABLE public.tab_cadastro (
     idade INT NOT NULL
 );
 ```
-## Como Executar o Projeto
 
-### Pré-requisitos
+## Prerequisites
 
-- Java JDK instalado
-- PostgreSQL instalado e em execução
-- Driver JDBC do PostgreSQL configurado no projeto
-- IDE Java ou execução via terminal
+- Java JDK installed
+- PostgreSQL installed and running
+- PostgreSQL JDBC driver configured in the project
 
-### Passos
+## Configuration
 
-1. Clone o repositório:
-   ```bash
-   git clone https://github.com/FelipeMenezes937/CRUD-with-Database-in-Java.git
+1. Clone the repository:
+```bash
+git clone https://github.com/FelipeMenezes937/CRUD-with-Database-in-Java.git
+```
 
+2. Configure the `FabricaConexao` class with your database credentials:
+- URL
+- Username
+- Password
 
-2. Configure a classe FabricaConexao com os dados de acesso ao banco: 
-URL
+3. Create the table in the database using the SQL script provided
 
-- Usuário
+4. Run the `SistemaCadastro` class
 
-- Senha
+## Project Structure
 
-3. Crie a tabela no banco de dados utilizando o script SQL
+```
+src/
+├── main/
+│   ├── java/
+│   │   └── application/
+│   │       ├── SistemaCadastro.java   # Main application
+│   │       └── model/
+│   │           └── Cliente.java       # Client model
+│   └── resources/
+└── test/
+```
 
-4. Execute a classe SistemaCadastro
+## Technical Notes
 
+- Separation between application logic and data access
+- Persistence via JDBC
+- Console application
 
----
+## Author
 
-## Observações Técnicas
-
-- Separação entre lógica de aplicação e acesso a dados
-- Persistência realizada via JDBC
-- Aplicação executada em ambiente de console
-
----
-## Autor
-
-Projeto desenvolvido para fins de estudo e prática em Java, JDBC e PostgreSQL.
+Project developed for study and practice purposes in Java, JDBC and PostgreSQL.
